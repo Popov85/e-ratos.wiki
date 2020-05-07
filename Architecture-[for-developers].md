@@ -5,4 +5,6 @@
 ***
 
 
-![Architecture](https://drive.google.com/uc?export=view&id=1LvlCZyRnkYT8JMDwp8fBtULQkzcKCzp8)
+![e-RATOS Architecture_1](https://user-images.githubusercontent.com/14125796/81310089-5723b300-908c-11ea-9996-ba0b9cc878f7.jpg)
+
+
