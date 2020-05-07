@@ -5,4 +5,4 @@
 ***
 
 
-![Security](https://drive.google.com/uc?export=view&id=1RVwYbuc9zswaTr61AxMg-N4g94TAid81)
+![e-RATOS LTI security-1_1](https://user-images.githubusercontent.com/14125796/81310188-74f11800-908c-11ea-9ad4-be56141a0ba4.jpg)
