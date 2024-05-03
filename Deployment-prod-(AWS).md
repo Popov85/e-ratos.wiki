@@ -1,12 +1,27 @@
 # This deployment method is suitable for prod!
 
+## Preliminaries
 For production deployment, the following AWS services have to be provisioned:
 
 * RDS cluster (MySQL 8.x)
 * Elastic Cache cluster (based on Redis 7.x)
-* A fleet of 1-N EC2 instances, x86, t3.medium/t3.large, either AWS Linux or Ubuntu;
-* ALB (Application Load Balancer), connected to target group made of EC2 instances;
+* Fleet of 1-N EC2 instances, x86, t3.medium/t3.large, either AWS Linux or Ubuntu;
 * Managed ACM TLS certificate for your domain, like mit-ratos.edu.us))
-* Route 53 records of type alias or CNAME routed to your ALB;
-* (Optionally) CloudFront distribution, with origin pointing to ALB
+* Route 53 records of type alias or CNAME routed to your ALB/CloudFront distribution;
+
+### For min. configuration you need:
+
+In this min. config CloudFront distribution will do SSL termination and cache static content at Edge Locations;
+
+* Single EC2 instance;
+* CloudFront distribution, with the origin pointing to EC2 instance public DNS name/IP address
+
+### For standard configuration you need:
+
+In this standard config you have auto-scaling group that maintains given number of EC2 instances, fronted by ALB to do Round Robin across all instances;
+
+* 2 or more EC2 instances;
+* ASG (Auto-scaling group), connected to target EC2 instances;
+* ALB (Application Load Balancer), connected to target group made of ASG;
+* (Optionally) CloudFront distribution, with origin pointing to ALB.
 
