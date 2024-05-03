@@ -5,8 +5,8 @@ For production deployment, the following AWS services have to be provisioned:
 
 * RDS cluster (MySQL 8.x)
 * Elastic Cache cluster (based on Redis 7.x)
-* Fleet of 1-N EC2 instances, x86, t3.medium/t3.large, either AWS Linux or Ubuntu;
-* Managed ACM TLS certificate for your domain, like mit-ratos.edu.us))
+* Fleet of 1-N EC2 instances, x86, `t3.medium/t3.large`, either AWS Linux or Ubuntu;
+* Managed ACM TLS certificate for your domain, like `mit-ratos.edu.us`))
 * Route 53 records of type alias or CNAME routed to your ALB/CloudFront distribution;
 
 ### For min. configuration you need:
@@ -46,5 +46,14 @@ In this standard config you have auto-scaling group that maintains given number 
 
 ### Elastic Cache Redis (7.x)
 
-* Provision ElastiCache Redis cluster of required capacity in a private subnet of your VPC
+* Provision ElastiCache Redis cluster of required capacity in a private subnet of your VPC, min requirement `cache.r7g.lrage`
 * It is recommended to use an option:
+
+`**Cluster mode** enables replication across multiple shards for enhanced scalability and availability.`
+and
+`**Multi-AZ **provides enhanced high availability through automatic failover to a read replica, cross AZs, in case of a primary node failover.`
+and
+`Parameter groups control the runtime properties of your nodes and clusters.` = `default.redis7`
+
+Warning(!): Elastic Cache Redis cluster does not support a number of [config](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/SupportedCommands.html), including `CONFIG`
+
