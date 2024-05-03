@@ -37,7 +37,7 @@ In this standard config you have auto-scaling group that maintains given number 
 
 ### RDS (MySQL 8.x)
 
-* Provision RDS instance of required capacity in a private subnet of your VPC, set: username, password and database name.
+* Provision RDS instance of required capacity in a private subnet of your VPC, set: username, password and database name, min requirement `db.m5d.large`
 * It is recommended to use an option:
 
 `Multi-AZ DB instance: creates a primary DB instance and a standby DB instance in a different AZ. Provides high availability and data redundancy, but the standby DB instance doesn't support connections for read workloads.`
