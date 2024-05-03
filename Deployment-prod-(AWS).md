@@ -37,7 +37,7 @@ In this standard config you have auto-scaling group that maintains given number 
 
 ### RDS (MySQL 8.x)
 
-* Provision RDS instance of required capacity, set: username, password and database name.
+* Provision RDS instance of required capacity in a private subnet of your VPC, set: username, password and database name.
 * It is recommended to use an option:
 
 `Multi-AZ DB instance: creates a primary DB instance and a standby DB instance in a different AZ. Provides high availability and data redundancy, but the standby DB instance doesn't support connections for read workloads.`
@@ -45,4 +45,6 @@ In this standard config you have auto-scaling group that maintains given number 
 * Set-up connectivity to your EC2 instance or ASG via configuring security groups: configure the security groups associated with your EC2 instances to allow outgoing connections to the RDS instance. This ensures that the EC2 instances can communicate with the RDS instance over the network.
 
 ### Elastic Cache Redis (7.x)
-TODO
+
+* Provision ElastiCache Redis cluster of required capacity in a private subnet of your VPC
+* It is recommended to use an option:
