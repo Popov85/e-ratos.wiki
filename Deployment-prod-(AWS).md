@@ -18,7 +18,7 @@ In this min. config CloudFront distribution will do SSL termination and cache st
 
 ### For standard configuration you need:
 
-In this standard config you have auto-scaling group that maintains given number of EC2 instances, fronted by ALB to do Round Robin across all instances;
+In this standard config you have auto-scaling group that maintains given number of EC2 instances, fronted by ALB to do Round Robin across all instances; either fronted by ALB or CloudFront distribution to do SSL termination;
 
 * 2 or more EC2 instances;
 * ASG (Auto-scaling group), connected to target EC2 instances;
