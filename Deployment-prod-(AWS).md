@@ -7,7 +7,7 @@ For production deployment, the following AWS services have to be provisioned:
 * Elastic Cache cluster (based on Redis 7.x)
 * Fleet of 1-N EC2 instances, x86, `t3.medium/t3.large`, either AWS Linux or Ubuntu;
 * Managed ACM TLS certificate for your domain, like `mit-ratos.edu.us`))
-* Route 53 records of type alias or CNAME routed to your ALB/CloudFront distribution;
+* Route 53 records of type alias or CNAME with values `www` routed to your ALB/CloudFront distribution (public DNS name);
 
 ### For min. configuration you need:
 
@@ -50,10 +50,15 @@ In this standard config you have auto-scaling group that maintains given number 
 * It is recommended to use an option:
 
 `**Cluster mode** enables replication across multiple shards for enhanced scalability and availability.`
+
 and
+
 `**Multi-AZ **provides enhanced high availability through automatic failover to a read replica, cross AZs, in case of a primary node failover.`
+
 and
+
 `Parameter groups control the runtime properties of your nodes and clusters.` = `default.redis7`
 
-Warning(!): Elastic Cache Redis cluster does not support a number of [config](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/SupportedCommands.html), including `CONFIG`
+**Warning(!):** Elastic Cache Redis cluster does not support a number of [config](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/SupportedCommands.html), including `CONFIG`. In order to make the application work with this cluster you need to create a custom parameter group based on `default.redis7` setting parameter `notify-keyspace-events` to `EA`.
+
 
