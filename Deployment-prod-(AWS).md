@@ -25,3 +25,15 @@ In this standard config you have auto-scaling group that maintains given number 
 * ALB (Application Load Balancer), connected to target group made of ASG;
 * (Optionally) CloudFront distribution, with origin pointing to ALB.
 
+## Configurations
+
+### EC2 template
+TODO
+
+
+### RDS (MySQL 8.x)
+TODO
+
+
+### Elastic Cache Redis (7.x)
+TODO
