@@ -21,19 +21,28 @@ In this min. config CloudFront distribution will do SSL termination and cache st
 In this standard config you have auto-scaling group that maintains given number of EC2 instances, fronted by ALB to do Round Robin across all instances; either fronted by ALB or CloudFront distribution to do SSL termination;
 
 * 2 or more EC2 instances;
-* ASG (Auto-scaling group), connected to target EC2 instances;
+* ASG (Auto-scaling group), connected to target EC2 instances, launch template;
 * ALB (Application Load Balancer), connected to target group made of ASG;
 * (Optionally) CloudFront distribution, with origin pointing to ALB.
 
 ## Configurations
 
-### EC2 template
-TODO
+### EC2
+
+* Prepare AMI image with the application.
+* Install docker and run a container with the app, [download](https://hub.docker.com/repository/docker/gelever85/ratos3/general)
+`docker pull gelever85/ratos3:prod`
+* Make sure all env., variables (including RDS URL and credentials) are in place and set up correctly;
 
 
 ### RDS (MySQL 8.x)
-TODO
 
+* Provision RDS instance of required capacity, set: username, password and database name.
+* It is recommended to use an option:
+
+`Multi-AZ DB instance: creates a primary DB instance and a standby DB instance in a different AZ. Provides high availability and data redundancy, but the standby DB instance doesn't support connections for read workloads.`
+
+* Set-up connectivity to your EC2 instance or ASG via configuring security groups: configure the security groups associated with your EC2 instances to allow outgoing connections to the RDS instance. This ensures that the EC2 instances can communicate with the RDS instance over the network.
 
 ### Elastic Cache Redis (7.x)
 TODO
