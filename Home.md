@@ -1,7 +1,7 @@
 ### e-RATOS (Embeddable Remote Automatised Teaching and Controlling System)
 
 #### Features:
-- Embeddable tool provider via [LTI 1.x](https://www.imsglobal.org/specs/ltiv1p0/implementation-guide);
+-~~Embeddable tool provider via [LTI 1.x](https://www.imsglobal.org/specs/ltiv1p0/implementation-guide);~~ TODO with OAuth 2.0
 - Unlimited test banks and huge test sets per learning session (200+ questions per scheme); 
   5 tried-and-true types of exercises (multiple choice questions, fill blank (single/multiple), matcher, sequence);
 - Configurable learning schemes: exercise sequence strategies, grading strategies, batch sizes etc.;
@@ -14,11 +14,13 @@
 - Gamification.
 
 ##### LMS via LTI support
-Sessions can be launched directly from within HTML pages of e-courses of Learning Management Systems. RATOS's 
+~~Sessions can be launched directly from within HTML pages of e-courses of Learning Management Systems. RATOS's 
 security authentication mechanism is adjusted to LTI 1.x launch requests with OAuth 1.0 [One leg](http://oauthbible.com/) authorization credentials.
 Authorization credentials are populated at first start-up as specified in [init.sql](https://github.com/Popov85/ratos3/blob/master/src/main/resources/script/prod/init.sql) script, 
 one pair of key/secret per LMS instance. 
-An example of how to configure LTI component of a tool consumer (Open edX) can be found [here](https://edx.readthedocs.io/projects/edx-partner-course-staff/en/latest/exercises_tools/lti_component.html)
+An example of how to configure LTI component of a tool consumer (Open edX) can be found [here](https://edx.readthedocs.io/projects/edx-partner-course-staff/en/latest/exercises_tools/lti_component.html)~~
+
+TODO with OAuth 2.0
 
 ##### Question types
 The application is tuned to support huge questions sets per session (over 200 selected randomly out of as many as 10000+ total questions) and can operate with questions of multiple types: 
@@ -85,15 +87,7 @@ The supported options to load cache are:
  At deployment time you can specify caching options (TTL (time to live) and max cache size) depending of the scale and needs of your organization.
 
 #### Off-heap http session
-There is a possibility for off-heap session data storage (RDBMS, Redis, etc.)
-Let's consider these possibilities:
- - Tomcat's http session (in heap) - the fastest but least robust solution. All sessions' data are stored in heap
-  and thus can be lost in case of server reloading. 
-  Recommended in highly concurrent environments with >1000 simultaneous users.
- - RDBMS - the slowest but rather robust solution. All sessions's data are stored in a database 
- and will not be lost in case of server failure. 
- Not suitable for a very concurrent environment with >200 simultaneous users. Huge delays (2-3s) between batches are very probable.
- - Redis - the most appropriate trade-off, very fast and very robust. It requires a running Redis server, though.
+ - Redis - the most appropriate and the only supported at the moment trade-off, very fast and very robust. It requires a running Redis server, though.
  Recommended in rather concurrent environments with requirement to protect sessions' data with up to 1000 simultaneous users.
 
 #### Gamification
